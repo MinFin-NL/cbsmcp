@@ -1,0 +1,88 @@
+# This repository adheres to the publiccode.yml standard by including this
+# metadata file that makes public software easily discoverable.
+# More info at https://github.com/publiccodeyml/publiccode.yml
+
+publiccodeYmlVersion: "0.7"
+
+name: cbsmcp
+
+url: https://github.com/MinFin-NL/cbsmcp
+
+softwareType: standalone/backend
+
+platforms:
+  - web
+
+developmentStatus: beta
+
+description:
+  nl:
+    shortDescription: >-
+      MCP-server die taalmodellen gestructureerd toegang geeft tot de Open Data
+      API van het Centraal Bureau voor de Statistiek (CBS).
+
+    longDescription: >
+      cbsmcp is een Python-implementatie van een MCP-server (Model Context
+      Protocol). Hiermee kunnen applicaties die op een taalmodel draaien,
+      zoals AI-assistenten, rechtstreeks gegevens opvragen uit de Open Data
+      API van het Centraal Bureau voor de Statistiek (CBS). De server biedt
+      tools om de CBS-tabellencatalogus te doorzoeken, de dimensies en
+      onderwerpen van een tabel te bekijken, waarden van een dimensie (zoals
+      regio's of perioden) op te zoeken en data op te halen met
+      OData-filters. Antwoorden worden in compacte tekst teruggegeven, zodat
+      ze weinig ruimte innemen in de context van het taalmodel. De server
+      draait als HTTP-dienst (streamable HTTP) en is beveiligd met een
+      gedeeld geheim via Bearer-token-authenticatie.
+
+    features:
+      - CBS-tabellen zoeken op trefwoord
+      - Dimensies en onderwerpen van een tabel bekijken
+      - Waarden van een dimensie zoeken op titel
+      - CBS-data ophalen met OData-filters
+      - Bearer-token-authenticatie
+
+  en:
+    shortDescription: >-
+      MCP server that gives LLM-based applications structured access to the
+      Statistics Netherlands (CBS) Open Data API.
+
+    longDescription: >
+      cbsmcp is a Python implementation of an MCP (Model Context Protocol)
+      server. It lets applications built on large language models, such as AI
+      assistants, query data from the Open Data API of Statistics Netherlands
+      (Centraal Bureau voor de Statistiek, CBS) directly. The server offers
+      tools to search the CBS table catalog, inspect a table's dimensions and
+      measures, look up dimension values such as regions or periods, and
+      retrieve data using OData filters. Responses are returned as compact
+      text so they take little room in the model's context. The server runs
+      as an HTTP service (streamable HTTP) and is protected by a shared
+      secret using Bearer-token authentication.
+
+    features:
+      - Search CBS tables by keyword
+      - Inspect table dimensions and measures
+      - Search dimension values by title
+      - Retrieve CBS data using OData filters
+      - Bearer-token authentication
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Ministry of Finance (The Netherlands)
+
+intendedAudience:
+  countries:
+    - NL
+  scope:
+    - government
+
+localisation:
+  availableLanguages:
+    - en
+    - nl
+  localisationReady: false
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Ministry of Finance (The Netherlands)
+      email: github@minfin.nl
