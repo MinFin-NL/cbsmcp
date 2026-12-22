@@ -5,6 +5,7 @@ import hmac
 import uvicorn
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.responses import JSONResponse
+import re
 
 mcp = FastMCP(
     "cbs",
@@ -63,9 +64,18 @@ async def search_tables(keyword: str):
     detailed items such as 'geiten' are columns. Search a broad theme here,
     then use describe_table(search=...) to find the column.
     Use the root or base of a word, singular, without suffix or prefix. 'Besteding' finds 'bestedingen' and 'bestedingsaandeel'
+    You may give multiple words; a title must contain all of them, in any order.
+    Each word is matched as a substring, so use the singular or stem.
+    Start with one or two words; every extra word narrows the results.
     """
-    safe = keyword.replace("'", "''").lower()
-    f = f"substringof('{safe}',tolower(Title))"
+    words = re.findall(r"[\w'-]+", keyword.lower())
+    if not words:
+        return "Give at least one search word."
+
+    f = " and ".join(
+        "substringof('{}',tolower(Title))".format(w.replace("'", "''"))
+        for w in words
+    )
     limit = 50
     rows = await odata(
         "/ODataCatalog/Tables",
